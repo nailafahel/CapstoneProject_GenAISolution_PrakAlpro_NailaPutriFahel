@@ -77,7 +77,7 @@ Tujuan proyek ini:
 ### Topik Modul
 
 | Modul | Topik                      | 
-|---|---|----------------------------|
+|---|--------------------------------|
 | 1 | Runtunan (*sequence*)          |
 | 2 | Seleksi if dan if-else         |
 | 3 | Seleksi nested if dan switch   |
