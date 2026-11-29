@@ -1,0 +1,15 @@
+# Konfigurasi alat pengembangan. Dependensi aplikasi ada di requirements.txt.
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+
+[tool.ruff.lint.per-file-ignores]
+"ui.py" = ["E501"]  
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

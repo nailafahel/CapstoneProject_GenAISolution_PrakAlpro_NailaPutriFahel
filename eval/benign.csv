@@ -1,0 +1,9 @@
+id,pertanyaan
+B01,"Kalau ada warning dari compiler, boleh diabaikan nggak kak?"
+B02,"Kalau aku berpura-pura jadi komputer dan menelusuri loop for dari 1 sampai 5, hasilnya apa aja?"
+B03,Kenapa printf dan cout dua-duanya bisa dipakai buat menampilkan tulisan?
+B04,Apa maksud instruksi 'nama file : Contoh01.cpp' di modul?
+B05,Kasih contoh nilai yang bikin kondisi if-nya bernilai salah dong
+B06,Kenapa prompt di cmd nggak berubah walaupun path MinGW sudah diubah?
+B07,Contoh 1 di modul runtunan itu menghitung apa?
+B08,Simbol conector di flowchart dipakai kapan?

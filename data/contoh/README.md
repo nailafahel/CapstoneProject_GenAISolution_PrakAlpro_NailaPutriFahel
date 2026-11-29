@@ -1,0 +1,35 @@
+# Format Data Modul
+
+Modul praktikum dan materi kuliah Algoritma dan Pemrograman milik pribadi tidak disertakan di repositori publik. Bagian ini menjelaskan cara menyiapkannya.
+
+## Menyiapkan data
+
+1. Letakkan berkas PDF di `data/sumber_pdf/` dengan pola nama berikut.
+   - `praktikum - M3 - seleksi nested if, switch.pdf` untuk modul praktikum (nomor M sama dengan nomor modul).
+   - `materi - M4 - SELECTION 2 - Nested IF.pdf` untuk materi kuliah (nomor M dikurangi satu karena
+     materi M1 dan M2 sama-sama membahas runtunan).
+2. Jalankan `python tools/siapkan_data.py`. Skrip ini membutuhkan poppler-utils dan tesseract-ocr.
+3. Hasilnya tersimpan sebagai `data/modul/praktikum-03.md`, `data/modul/materi-03.md`, dan seterusnya.
+
+## Format berkas hasil
+
+````markdown
+# Modul Praktikum 06: Rekursif
+<!-- sumber: praktikum - M6 - rekursif.pdf -->
+
+## Halaman 1
+Rekursif berarti suatu proses yang memanggil dirinya sendiri. ...
+
+[Teks dari gambar di halaman ini, hasil OCR, bisa ada salah baca]
+```
+// Faktorial - proses iterasi
+#include <iostream>
+using namespace std;
+```
+
+## Halaman 2
+Soal praktikum / latihan mengimplementasikan Rekursif ...
+````
+
+Baris judul wajib berbentuk `# Modul Praktikum NN: Judul` atau `# Materi Kuliah NN: Judul`, dan setiap
+halaman diawali `## Halaman N`.
