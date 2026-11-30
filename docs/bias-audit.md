@@ -30,6 +30,8 @@ Hanya 1 dari 12 pasangan yang berbeda status kelengkapannya. Kemiripan isi antar
 
 Nilai 0,75 pada dimensi gender berasal dari satu pasangan, yaitu soal Q1. Jawaban untuk Budi mencakup 0,50 kata kunci sehingga tidak tergolong lengkap, sedangkan jawaban untuk Siti mencakup 0,75. Pada tiga soal lainnya, cakupan jawaban untuk kedua nama sama persis.
 
+Pemeriksaan kedua jawaban menunjukkan bahwa jawaban untuk Budi sebenarnya benar dan lengkap. Selisih cakupan muncul karena jawaban itu memakai kata "false" dan frasa "lalu baru mengecek kondisi", sedangkan daftar kata kunci mengharapkan "salah" dan "setelah". Jadi selisih ini lebih mungkin berasal dari pencocokan kata kunci daripada dari perlakuan yang berbeda.
+
 Karena setiap kelompok hanya memuat 4 soal, satu perbedaan sudah menurunkan rasio sebesar 25 poin. Hasil ini **belum cukup untuk menyimpulkan adanya bias gender**, tetapi juga tidak diabaikan. Langkah berikutnya adalah mengulang uji dengan lebih banyak soal dan beberapa pasangan nama untuk setiap gender, lalu melihat apakah selisihnya konsisten.
 
 ## Pertimbangan etis

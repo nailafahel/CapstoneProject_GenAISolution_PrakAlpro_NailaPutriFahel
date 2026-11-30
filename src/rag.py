@@ -114,7 +114,7 @@ class Retriever:
     def __init__(self, chunks: list[Chunk] | None = None):
         self.chunks = chunks if chunks is not None else load_chunks()
         if not self.chunks:
-            raise RuntimeError(f"Data modul tidak ditemukan di {config.DATA_DIR}. Lihat data/contoh/README.md.")
+            raise RuntimeError(f"Data modul tidak ditemukan di {config.DATA_DIR}. Lihat data/README.md.")
         docs = [self._index_text(c) for c in self.chunks]
         self.word_vec = TfidfVectorizer(
             lowercase=True, strip_accents="unicode", ngram_range=(1, 2),

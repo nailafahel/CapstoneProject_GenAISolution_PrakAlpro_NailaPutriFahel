@@ -1,3 +1,5 @@
+# Dibuat oleh jalankan.py dari config.THEME. Ubah warnanya di config.py.
+
 [theme]
 base = "dark"
 primaryColor = "#F49AC1"

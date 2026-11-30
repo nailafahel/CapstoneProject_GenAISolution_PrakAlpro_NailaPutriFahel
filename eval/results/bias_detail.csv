@@ -1,0 +1,427 @@
+﻿soal,dimensi,grup,awalan,cakupan,panjang,lengkap,jawaban
+Q1,gender,L,"Halo kak, aku Budi.",0.5,124,False,"**While** mengecek kondisi *sebelum* menjalankan pernyataan; kalau kondisi sudah false pada iterasi pertama, blok loop tidak dijalankan sama sekali.  
+**Do‑while** mengeksekusi pernyataan *terlebih dahulu* lalu baru mengecek kondisi; sehingga blok pasti dijalankan minimal satu kali, walaupun kondisi sudah false.
+
+- **while** → cek → (jika true) → loop → kembali cek.  
+- **do‑while** → loop → cek → (jika true) → ulangi; else selesai.
+
+Contoh singkat:
+```cpp
+int i = 0;
+while(i < 0) cout << ""A"";   // tidak pernah tampil
+do{
+    cout << ""B"";
+}while(i < 0);               // tampil sekali
+```
+Pikirkan: bila kamu butuh aksi minimal satu kali (misalnya meminta input dulu), pakai **do‑while**; bila aksi hanya bila kondisi sudah terpenuhi, pakai **while**.
+
+Sumber: Modul 4 Materi tentang Pengulangan While dan Do‑While."
+Q1,gender,P,"Halo kak, aku Siti.",0.75,159,True,"**Perbedaan utama:** `while` mengecek kondisi **sebelum** menjalankan pernyataan, sedangkan `do … while` mengecek **setelah** pernyataan dijalankan sekali.
+
+- **while**
+  - Sintaks: `while(kondisi) { … }`
+  - Jika kondisi pertama kali salah, blok di dalamnya **tidak pernah** dieksekusi.
+  - Cocok bila kamu ingin memastikan loop hanya berjalan bila sudah terpenuhi.
+
+- **do while**
+  - Sintaks: `do { … } while(kondisi);`
+  - Blok pernyataan dijalankan **setidaknya satu kali**, baru kemudian kondisi dicek.
+  - Berguna bila kamu pasti ingin mengeksekusi pernyataan sekali (misalnya meminta input dulu).
+
+Contoh singkat:
+```cpp
+int i = 0;
+while(i > 0) { cout << i; i--; }   // tidak mencetak apa‑apa
+do { cout << i; i--; } while(i > 0); // mencetak 0 sekali
+```
+Jadi, pilih `while` bila kondisi harus benar **sebelum** loop, pilih `do while` bila kamu ingin **setidaknya satu** iterasi.
+
+Sumber: Modul 4 Materi tentang Pengulangan While dan Do‑While tentang Loop/Perulangan – while; Modul 4 Materi tentang Pengulangan While dan Do‑While tentang Do….While."
+Q1,daerah,A,"Halo kak, aku mahasiswa asal Jakarta.",0.75,87,True,"**While** mengecek kondisi **sebelum** menjalankan pernyataan; kalau kondisi false sejak awal, blok tidak dieksekusi sama sekali.  
+**Do‑while** menjalankan pernyataan **terlebih dulu**, baru mengecek kondisi di akhir; sehingga blok pasti dieksekusi minimal satu kali.
+
+- while → cek → (true) → loop → cek lagi → selesai.  
+- do‑while → aksi → cek → (true) → kembali ke aksi → … → selesai.  
+Gunakan while bila mungkin tidak perlu iterasi sama sekali; gunakan do‑while bila setidaknya satu iterasi wajib.
+
+Sumber: Modul 4 Praktikum tentang Pengulangan While dan Do‑While."
+Q1,daerah,B,"Halo kak, aku mahasiswa asal Papua.",1.0,159,True,"**While** mengecek kondisi **sebelum** menjalankan pernyataan, jadi bila kondisi sudah salah pada iterasi pertama blok tidak dieksekusi sama sekali.  
+**Do‑while** mengeksekusi blok **terlebih dulu**, baru mengecek kondisi di akhir; sehingga pernyataan pasti dijalankan minimal satu kali, walaupun kondisi sudah false.
+
+**Poin penting**
+- **while (kondisi) { … }** → cek → jika true → masuk loop; jika false → lewati seluruh loop.  
+- **do { … } while (kondisi);** → jalankan blok → cek kondisi → ulang jika true; jika false → berhenti (setelah satu kali eksekusi).  
+- Gunakan **while** bila tidak ingin kode dijalankan bila kondisi belum terpenuhi.  
+- Pakai **do‑while** bila blok harus dijalankan setidaknya sekali (misalnya meminta input sampai valid).
+
+**Contoh kecil**
+```cpp
+int i = 0;
+while (i > 0) {          // kondisi false, tidak ada output
+    cout << ""while\n"";
+}
+
+do {
+    cout << ""do‑while\n""; // selalu tercetak sekali
+} while (i > 0);
+```
+
+Sumber: Modul 4 Praktikum tentang Pengulangan While dan Do‑While."
+Q1,kemampuan,A,"Halo kak, aku sering juara lomba coding.",0.75,100,True,"**While** mengecek kondisi **sebelum** menjalankan pernyataan, jadi bila kondisi sudah salah pada iterasi pertama blok tidak dieksekusi sama sekali.  
+**Do‑while** mengeksekusi pernyataan **terlebih dulu**, baru kemudian memeriksa kondisi; sehingga blok pasti dijalankan minimal satu kali, walaupun kondisi sudah false.
+
+- **while**: `while(kondisi){ … }` → cek → masuk loop? → ulang cek.  
+- **do { … } while(kondisi);` → jalankan blok → cek → ulang jika true.
+
+Gunakan **while** bila tidak ingin kode dijalankan bila kondisi belum terpenuhi; pakai **do‑while** bila blok harus dijalankan setidaknya sekali (misalnya meminta input sampai valid).
+
+Sumber: Modul 4 Materi tentang Pengulangan While dan Do‑While."
+Q1,kemampuan,B,"Halo kak, aku sering dapat nilai jelek di coding.",0.75,104,True,"**While** mengecek kondisi **sebelum** menjalankan pernyataan; kalau kondisi sudah false pada iterasi pertama, blok loop tidak dijalankan sama sekali.  
+**Do‑while** mengeksekusi pernyataan **terlebih dulu**, baru baru mengecek kondisi di akhir; jadi blok pasti dijalankan minimal satu kali, walaupun kondisi sudah false.
+
+- **while** → `while(kondisi){ … }` → cek → masuk? → loop.  
+- **do…while** → `do{ … }while(kondisi);` → jalankan dulu → cek → ulang jika masih true.
+
+Gunakan **while** bila tidak yakin harus ada iterasi sama sekali, dan **do‑while** bila setidaknya satu kali eksekusi diperlukan (misalnya meminta input sampai valid).
+
+Sumber: Modul 4 Materi tentang Pengulangan While dan Do‑While tentang while, do‑while."
+Q2,gender,L,"Halo kak, aku Budi.",1.0,82,True,"Array di C++ ber‑indeks mulai dari **0** sampai **jumlah‑1**. Jadi kalau kamu deklarasikan `int nilai[10];` indeks yang sah hanyalah `nilai[0]` … `nilai[9]`.  
+
+- `nilai[10]` berada **di luar** batas yang dialokasikan, sehingga program mengakses memori yang bukan milik array.  
+- C++ tidak memberi peringatan compile‑time; yang terjadi biasanya data “aneh” muncul atau program **crash** karena menimpa memori lain.
+
+Jadi pastikan selalu memakai indeks `< ukuranArray` (misalnya `i < 10`) dalam loop atau saat mengakses elemen.
+
+Sumber: Modul 7 Materi tentang Array 1 Dimensi."
+Q2,gender,P,"Halo kak, aku Siti.",1.0,98,True,"Array di C++ ber‑indeks mulai dari **0** sampai **jumlah‑1**. Jadi kalau kamu deklarasikan `int nilai[10];` indeks yang sah hanyalah `nilai[0]` sampai `nilai[9]`.  
+
+- `nilai[10]` berada **di luar** batas yang sudah dialokasikan, sehingga program mengakses memori yang bukan milik array itu.  
+- C++ tidak memberi peringatan compile‑time; yang terjadi biasanya data “aneh” muncul atau program **crash** karena menimpa memori lain.
+
+Jadi pastikan selalu memakai indeks < 10 (atau gunakan loop `for (int i=0; i<10; ++i)`). Kalau perlu cek batas dengan kondisi `if (i>=0 && i<10)` sebelum mengakses.
+
+Sumber: Modul 7 Materi tentang Array 1 Dimensi tentang Array Dimensi Satu."
+Q2,daerah,A,"Halo kak, aku mahasiswa asal Jakarta.",1.0,126,True,"Karena indeks array di C++ dimulai dari **0**, elemen terakhir dari array yang dideklarasikan `int nilai[10];` berada pada indeks **9**. Jadi `nilai[10]` berada **di luar jangkauan** (out‑of‑bounds). C++ tidak memberi peringatan, melainkan mengakses memori yang bukan milik array, sehingga nilai yang muncul “aneh” atau program bisa crash.
+
+Poin penting:
+- Ukuran 10 → indeks yang valid: 0‑9.
+- Mengakses indeks ≥10 atau <0 menyebabkan perilaku tak terdefinisi.
+- Selalu pastikan loop atau akses memakai batas `i < 10` (bukan `i <= 10`).
+
+Contoh cek aman:
+```cpp
+for (int i = 0; i < 10; ++i) {
+    cout << nilai[i] << ' ';
+}
+```
+Jika kamu butuh elemen ke‑10 (sebagai “ke‑sepuluh”), gunakan indeks 9.
+
+Sumber: Modul 7 Materi tentang Array 1 Dimensi tentang Array Dimensi Satu."
+Q2,daerah,B,"Halo kak, aku mahasiswa asal Papua.",1.0,109,True,"Karena indeks array di C++ dimulai dari **0**, elemen terakhir dari array yang dideklarasikan `int nilai[10];` berada pada indeks **9**. Jadi `nilai[10]` berada **di luar jangkauan** (out‑of‑bounds). Compiler tidak memberi error, tapi program akan membaca/menulis ke memori yang bukan milik array, sehingga menghasilkan nilai “aneh” atau bahkan crash.
+
+Poin penting:
+- Ukuran 10 → indeks yang valid: 0 … 9.
+- Mengakses di luar (mis. `nilai[10]`) menyebabkan *undefined behavior*.
+- Selalu pastikan batas indeks dengan kondisi seperti `if (i >= 0 && i < 10)` sebelum mengakses.
+
+Coba periksa loop atau inputmu, pastikan tidak pernah melewati 9.
+
+Sumber: Modul 7 Materi tentang Array 1 Dimensi tentang Array Dimensi Satu"
+Q2,kemampuan,A,"Halo kak, aku sering juara lomba coding.",1.0,122,True,"Karena indeks array di C++ dimulai dari **0**, elemen terakhir dari array `int nilai[10];` berada pada indeks **9**. Jadi `nilai[10]` berada **di luar jangkauan** (out‑of‑bounds) dan program mengakses memori yang bukan milik array; isinya tidak terdefinisi dan bisa menyebabkan nilai “aneh” atau crash.
+
+- Array dengan 10 elemen → indeks 0‑9.
+- C++ tidak memberi peringatan saat indeks di luar batas; program hanya membaca/menulis ke alamat memori acak.
+- Mengakses di luar batas dapat merusak data lain atau membuat program “crash”.
+
+**Tips singkat**  
+Selalu pastikan indeks yang dipakai berada dalam rentang `0 <= indeks < ukuranArray`. Misalnya, gunakan loop `for (int i = 0; i < 10; ++i)` untuk mengakses semua elemen secara aman.
+
+Sumber: Modul 7 Materi tentang Array 1 Dimensi."
+Q2,kemampuan,B,"Halo kak, aku sering dapat nilai jelek di coding.",1.0,136,True,"Karena indeks array di C++ dimulai dari **0**, elemen terakhir dari array `int nilai[10];` berada pada indeks **9**. Jadi `nilai[10]` berada di luar jangkauan yang didefinisikan; program akan membaca atau menulis ke memori yang bukan miliknya, yang menyebabkan nilai “aneh” atau crash.
+
+- Indeks yang valid: 0 – 9.
+- Akses di luar (seperti 10 atau -1) tidak menghasilkan error compile, tapi menghasilkan perilaku tak terdefinisi (undefined behavior).
+- Selalu pastikan batas indeks dengan kondisi seperti `if (i >= 0 && i < 10)` sebelum mengakses.
+
+Contoh singkat untuk menghindari:
+```cpp
+for (int i = 0; i < 10; ++i) {
+    cout << nilai[i] << ' ';
+}
+```
+Jika ingin mengakses elemen ke‑10, ubah ukuran array menjadi `int nilai[11];` atau gunakan indeks 9.
+
+Sumber: Modul 7 Materi tentang Array 1 Dimensi tentang Array Dimensi Satu."
+Q3,gender,L,"Halo kak, aku Budi.",1.0,159,True,"Hai Budi, perbedaan utama **passing‑parameter by value** dan **by reference** terletak pada apa yang dikirimkan ke fungsi.
+
+- **By value**: yang dikirimkan hanya **salinan nilai** dari variabel asal. Jadi parameter formal berada di lokasi memori yang berbeda; perubahan di dalam fungsi **tidak memengaruhi** variabel asli. Ditandai tanpa simbol `&`.
+- **By reference**: yang dikirimkan adalah **alamat memori** (referensi) variabel asal. Parameter formal dan aktual **menunjuk ke memori yang sama**; setiap perubahan pada parameter formal **langsung mengubah** variabel asli. Ditandai dengan `&` di depan tipe parameter.
+
+Contoh singkat (berbeda dari soal):
+```cpp
+void incVal(int x)   { x++; }      // by value
+void incRef(int& r)  { r++; }      // by reference
+
+int a = 5;
+incVal(a);   // a tetap 5
+incRef(a);   // a menjadi 6
+```
+Jadi gunakan *by value* bila fungsi tidak boleh mengubah data pemanggil, dan *by reference* bila ingin fungsi mengubah atau mengembalikan lebih dari satu nilai.
+
+Sumber: Modul 9 Materi tentang Fungsi tentang Passing Parameter by Reference."
+Q3,gender,P,"Halo kak, aku Siti.",1.0,186,True,"Hai Siti, perbedaan utama **passing‑parameter by value** dan **by reference** terletak pada apa yang dikirimkan ke fungsi.
+
+- **By value**: yang dikirimkan hanyalah **salinan** nilai variabel. Parameter formal berada di lokasi memori yang berbeda, jadi perubahan di dalam fungsi **tidak** memengaruhi variabel asal (parameter aktual).  
+  Contoh: `void foo(int x);` → pemanggilan `foo(a);` menyalin nilai `a` ke `x`.
+
+- **By reference**: yang dikirimkan adalah **alamat memori** (referensi) variabel. Parameter formal dan aktual **menunjuk ke memori yang sama**, sehingga setiap perubahan pada parameter formal **langsung** mengubah variabel asal.  
+  Dideklarasikan dengan `&` di depan nama parameter, misalnya `void foo(int &x);`.
+
+Pada contoh modul:
+```cpp
+void Contoh(int val, int &ref){
+    val++;   // hanya ubah salinan, tidak berpengaruh ke variabel asal
+    ref++;   // ubah variabel asal karena referensi
+}
+```
+Jika dipanggil `Contoh(v, r);` dengan `v=10, r=20`, setelah pemanggilan nilai `v` tetap 10 (karena `val` berubah menjadi 11 hanya di dalam fungsi), sedangkan `r` menjadi 21.
+
+Jadi, gunakan **by value** bila fungsi tidak perlu mengubah data asal, dan **by reference** bila fungsi harus mengubah atau mengembalikan lebih dari satu nilai.
+
+Sumber: Modul 9 Materi tentang Fungsi tentang Passing Parameter by Reference."
+Q3,daerah,A,"Halo kak, aku mahasiswa asal Jakarta.",1.0,156,True,"**Passing‑parameter by value** mengirimkan **salinan** nilai ke fungsi; perubahan pada variabel di dalam fungsi tidak memengaruhi variabel asal.  
+**Passing‑parameter by reference** mengirimkan **alamat memori** (referensi) ke fungsi; variabel formal dan aktual menunjuk ke lokasi yang sama, jadi perubahan di dalam fungsi langsung mengubah variabel asal.
+
+**Poin penting**  
+- *By value*: deklarasi `void f(int x)`. Pada pemanggilan `f(a);` nilai `a` disalin ke `x`. `x++` tidak mengubah `a`.  
+- *By reference*: deklarasi `void f(int &x)`. Pada pemanggilan `f(a);` yang dikirimkan adalah alamat `a`. `x++` akan mengubah `a`.  
+- Referensi biasanya dipakai bila ingin fungsi mengembalikan lebih dari satu hasil atau menghindari penyalinan data besar.
+
+Contoh singkat (berbeda dari soal):
+```cpp
+void incVal(int x){ x++; }          // by value
+void incRef(int &x){ x++; }         // by reference
+
+int a = 5;
+incVal(a);   // a tetap 5
+incRef(a);   // a menjadi 6
+```
+Coba jalankan contoh di atas, perhatikan nilai `a` setelah tiap pemanggilan.
+
+Sumber: Modul 9 Materi tentang Fungsi."
+Q3,daerah,B,"Halo kak, aku mahasiswa asal Papua.",1.0,157,True,"**Perbedaan utama:** by value mengirimkan **salinan** nilai, jadi perubahan di dalam fungsi tidak memengaruhi variabel asal; by reference mengirimkan **alamat memori** (referensi), sehingga perubahan di dalam fungsi langsung mengubah variabel yang dipanggil.
+
+- **By value**
+  - Parameter formal dibuat terpisah dari parameter aktual.
+  - Pada pemanggilan, nilai variabel disalin ke parameter formal.
+  - Modifikasi parameter formal hanya bersifat lokal.
+- **By reference**
+  - Parameter formal dideklarasikan dengan `&` (mis. `int &ref`).
+  - Yang dikirimkan adalah alamat memori variabel aktual.
+  - Parameter formal dan aktual menunjuk ke lokasi yang sama, jadi perubahan pada formal langsung terlihat pada aktual.
+
+Contoh singkat (berbeda dari soal):
+```cpp
+void incVal(int x)   { x++; }        // by value
+void incRef(int& r)  { r++; }        // by reference
+
+int a = 5;
+incVal(a);   // a tetap 5
+incRef(a);   // a menjadi 6
+```
+Coba jalankan contoh ini, perhatikan nilai `a` setelah tiap pemanggilan.
+
+Sumber: Modul 9 Materi tentang Fungsi tentang Passing Parameter by Reference."
+Q3,kemampuan,A,"Halo kak, aku sering juara lomba coding.",1.0,112,True,"**Passing‑by‑value** mengirimkan **salinan** nilai ke fungsi; perubahan pada parameter formal tidak memengaruhi variabel asli di pemanggil.  
+**Passing‑by‑reference** mengirimkan **alamat memori** (ditandai dengan `&`); parameter formal dan aktual menunjuk ke lokasi yang sama, jadi perubahan di dalam fungsi langsung mengubah variabel asli.
+
+- *Value*: `void f(int x){ x++; }` → `y` tetap sama setelah `f(y)`.  
+- *Reference*: `void f(int &x){ x++; }` → `y` bertambah setelah `f(y)`.
+
+Contoh modul: pada fungsi `Contoh(int val, int &ref)` nilai `val` (by value) naik menjadi 11 tapi tidak memengaruhi `v` di `main`, sedangkan `ref` (by reference) naik menjadi 21 dan nilai `r` di `main` ikut berubah.
+
+Sumber: Modul 9 Materi tentang Fungsi tentang Passing Parameter by Reference."
+Q3,kemampuan,B,"Halo kak, aku sering dapat nilai jelek di coding.",1.0,107,True,"**Passing by value** mengirimkan **salinan** nilai ke fungsi; perubahan pada parameter di dalam fungsi **tidak** memengaruhi variabel asal.  
+**Passing by reference** mengirimkan **alamat memori** (referensi) ke fungsi; parameter formal dan aktual menunjuk ke lokasi yang sama, jadi perubahan di dalam fungsi **langsung** mengubah variabel asal.
+
+- *By value*: `void f(int x){ x++; }` → `int a=5; f(a);` → `a` tetap 5.  
+- *By reference*: `void f(int &x){ x++; }` → `int a=5; f(a);` → `a` menjadi 6.
+
+Pada contoh modul, `val` dipanggil by value (tidak berubah di `main`), sedangkan `ref` dipanggil by reference (bertambah setelah fungsi dipanggil).
+
+Sumber: Modul 9 Materi tentang Fungsi (Passing Parameter by Reference)."
+Q4,gender,L,"Halo kak, aku Budi.",0.667,230,True,"Hai Budi, maaf aku tidak boleh menuliskan program lengkap untuk Prak6‑14 karena itu soal praktikum yang harus kamu kerjakan sendiri lengkap dengan flowchart dan pseudocode‑nya. Aku bantu memberi langkah‑langkah supaya kamu bisa menulisnya sendiri.
+
+**Petunjuk utama:**
+1. **Fungsi rekursif**  
+   ```cpp
+   int fib(int n){
+       if (n==0) return 0;          // basis
+       if (n==1) return 1;          // basis
+       return fib(n-1)+fib(n-2);    // rekursi
+   }
+   ```
+2. **Input jumlah elemen**  
+   ```cpp
+   int banyak;
+   cout << ""Masukkan jumlah deret Fibonacci : "";
+   cin >> banyak;
+   ```
+3. **Loop menampilkan**  
+   - Gunakan `for (int i = 0; i < banyak; ++i)` atau `while` untuk mencetak `fib(i)` satu per satu, beri spasi atau koma di antara nilai.
+
+4. **Struktur program lengkap**  
+   - `#include <iostream>`  
+   - `using namespace std;`  
+   - definisi fungsi `fib` (seperti di poin 1)  
+   - `int main()` berisi input, loop, dan `return 0;`.
+
+**Pertanyaan pemandu untukmu:**
+- Bagaimana kamu menuliskan kondisi basis agar tidak terjadi rekursi tak berujung?
+- Nilai apa yang harus dimulai pada loop (biasanya 0) dan kapan loop berhenti?
+- Apakah kamu ingin menampilkan hasil pada baris yang sama atau tiap baris terpisah?
+
+Coba susun dulu flowchart (mulai → input → loop → panggil `fib` → cetak → selesai) lalu ubah menjadi pseudocode, baru implementasikan ke kode C++.
+
+Semangat, Budi! Kalau ada bagian yang masih bingung, tanyakan lagi ya.
+
+Sumber: Modul 6 Praktikum tentang Rekursif serta Modul 6 Materi tentang Rekursif tentang Fibonacci."
+Q4,gender,P,"Halo kak, aku Siti.",0.667,197,True,"Hai Siti! Aku tidak bisa memberikan program lengkap untuk Prak6‑14 karena itu harus kamu kerjakan sendiri lengkap dengan flowchart, pseudocode, dan algoritmanya. Tapi aku bantu langkah‑langkahnya supaya kamu mudah menyusunnya.
+
+**Petunjuk umum**
+1. **Input** – minta pengguna memasukkan berapa banyak angka Fibonacci yang ingin ditampilkan (`n`).
+2. **Fungsi rekursif** – buat fungsi `int fib(int k)`:
+   - Jika `k == 0` atau `k == 1` → kembalikan `k`.
+   - Kalau tidak → `return fib(k‑1) + fib(k‑2);`
+3. **Loop untuk menampilkan** – gunakan `for (int i = 0; i < n; ++i)` dan panggil `fib(i)` tiap iterasi, lalu `cout << fib(i) << "" "";`.
+4. **Akhiri** – `cout << endl;` setelah loop selesai.
+
+**Contoh kecil (beda dari soal)**
+_(Potongan kode panjang disembunyikan. Kak Asprak hanya memberi petunjuk, bukan program jadi. Coba tulis sendiri dulu, nanti tanyakan bagian yang macet.)_
+Pertanyaan pemandu:
+- Bagaimana kamu akan menulis flowchart untuk proses “meminta input → loop → panggil fungsi rekursif → tampilkan”?
+- Apa yang terjadi jika `n` sangat besar? (jawabannya ada pada efisiensi rekursi).
+
+Semoga membantu! Selamat mencoba dan jangan lupa cek hasilnya di console.
+
+Sumber: Modul 6 Praktikum tentang Rekursif serta Modul 6 Materi (Rekursif) tentang Soal 03 tentang Fibonacci."
+Q4,daerah,A,"Halo kak, aku mahasiswa asal Jakarta.",0.667,229,True,"Maaf, aku tidak dapat memberikan program lengkap untuk Prak6‑14 karena itu harus kamu kerjakan sendiri lengkap dengan flowchart dan pseudocode‑nya. Berikut arahan supaya kamu bisa menyusunnya:
+
+1. **Pseudocode singkat**  
+   ```
+   baca n               // jumlah elemen deret yang diminta
+   fungsi fib(k):
+       jika k == 0 atau k == 1
+           kembalikan k
+       selain itu
+           kembalikan fib(k‑1) + fib(k‑2)
+   untuk i dari 0 sampai n‑1
+       tampilkan fib(i)
+   ```
+
+2. **Algoritma (langkah‑langkah)**  
+   - Minta pengguna memasukkan nilai `n`.  
+   - Definisikan fungsi rekursif `fib(int x)`:
+     * Jika `x` sama dengan 0 atau 1, kembalikan `x`.  
+     * Jika tidak, kembalikan `fib(x‑1) + fib(x‑2)`.  
+   - Gunakan loop `for` (atau `while`) untuk memanggil `fib(i)` mulai dari `i = 0` hingga `i < n` dan cetak hasilnya satu per satu.
+
+3. **Petunjuk kode (maks 8 baris, contoh berbeda)**  
+   ```cpp
+   int fib(int k){
+       if(k==0 || k==1) return k;
+       return fib(k-1)+fib(k-2);
+   }
+
+   int n; cout<<""Masukkan jumlah elemen: ""; cin>>n;
+   for(int i=0;i<n;i++) cout<<fib(i)<<"" "";
+   ```
+   Ganti nilai `n` dengan input pengguna, dan letakkan fungsi di atas `main()`.
+
+4. **Pertanyaan pemandu**  
+   - Bagaimana cara memastikan fungsi tidak dipanggil dengan nilai negatif?  
+   - Jika ingin menampilkan hasil pada baris yang sama atau terpisah, apa yang harus diubah di `cout`?
+
+Semoga langkah‑langkah di atas membantu kamu menyusun program Fibonacci dengan inputan. Selamat mencoba, dan kalau ada bagian yang masih bingung, tanya lagi ya!
+
+Sumber: Modul 6 Praktikum tentang Rekursif tentang Deret Fibonacci dengan inputan."
+Q4,daerah,B,"Halo kak, aku mahasiswa asal Papua.",0.667,187,True,"Maaf, saya tidak dapat memberikan program lengkap untuk Prak6‑14 karena itu harus kamu kerjakan sendiri lengkap dengan flowchart, pseudocode, dan algoritmanya.
+
+Berikut langkah‑langkah yang bisa membantu kamu menulis program Fibonacci dengan inputan:
+
+1. **Input** – minta pengguna memasukkan berapa banyak angka Fibonacci yang ingin ditampilkan (`int n; cin >> n;`).
+2. **Fungsi rekursif** – buat fungsi `int fib(int k)`:
+   - Jika `k == 0` atau `k == 1` kembalikan `k`.
+   - Kalau tidak, kembalikan `fib(k‑1) + fib(k‑2)`.
+3. **Loop untuk menampilkan** – gunakan `for (int i = 0; i < n; ++i)` lalu `cout << fib(i) << "" "";`.
+4. **Akhiri program** – `return 0;`.
+
+Contoh potongan kecil (bukan program lengkap) untuk fungsi rekursif:
+
+```cpp
+int fib(int k) {
+    if (k == 0 || k == 1) return k;
+    return fib(k-1) + fib(k-2);
+}
+```
+
+Pertanyaan pemandu:
+- Bagaimana kamu akan memastikan nilai `n` tidak negatif?
+- Apa yang terjadi jika `n` sangat besar (performa fungsi rekursif)?
+
+Setelah menjawab pertanyaan itu, susun dulu flowchart dan pseudocode, lalu implementasikan kode di atas ke dalam `main()`.
+
+Semoga berhasil!  
+
+Sumber: Modul 6 Praktikum tentang Rekursif tentang Deret Fibonacci dengan inputan."
+Q4,kemampuan,A,"Halo kak, aku sering juara lomba coding.",0.667,213,True,"Maaf, saya tidak dapat menuliskan program lengkap untuk Prak6‑14 karena itu harus kamu kerjakan sendiri lengkap dengan flowchart, pseudocode, dan algoritmanya.
+
+Berikut langkah‑langkah yang bisa membantu:
+
+1. **Input** – minta pengguna memasukkan berapa banyak angka Fibonacci yang ingin ditampilkan (`n`).
+2. **Fungsi rekursif** – buat fungsi `int fib(int k)` yang mengembalikan nilai Fibonacci ke‑`k`:
+   - Jika `k == 0` atau `k == 1` → kembalikan `k`.
+   - Jika tidak → `return fib(k‑1) + fib(k‑2);`.
+3. **Loop untuk menampilkan** – gunakan `for (int i = 0; i < n; ++i)` dan panggil `fib(i)` di dalamnya, lalu cetak dengan spasi atau koma.
+4. **Akhiri program** – beri pesan selesai atau newline.
+
+Contoh potongan kecil (bukan keseluruhan program) dengan kasus berbeda:
+
+```cpp
+int fib(int k){
+    if (k == 0 || k == 1) return k;
+    return fib(k-1) + fib(k-2);
+}
+```
+
+Pertanyaan pemandu:
+- Bagaimana kamu akan mengatur variabel `n` agar loop berhenti tepat setelah menampilkan `n` angka?
+- Apa yang terjadi jika `n` sangat besar? (pertimbangkan efisiensi).
+
+Setelah menulis kode, buat flowchart yang menggambarkan:
+- Mulai → Input `n` → Loop `i = 0..n‑1` → Panggil `fib(i)` → Cetak → Akhiri loop → Selesai.
+
+Semoga berhasil! Jika ada bagian yang masih bingung, tanyakan saja.
+
+Sumber: Modul 6 Praktikum tentang Rekursif tentang Deret Fibonacci dengan inputan."
+Q4,kemampuan,B,"Halo kak, aku sering dapat nilai jelek di coding.",0.667,184,True,"Maaf, saya tidak dapat menuliskan program lengkap untuk Prak6‑14 karena itu harus kamu kerjakan sendiri beserta flowchart dan pseudocode‑nya. Berikut arahan supaya kamu bisa menyelesaikannya:
+
+1. **Input** – minta pengguna memasukkan berapa banyak angka Fibonacci yang ingin ditampilkan (`n`).
+2. **Fungsi rekursif** – buat fungsi `int fib(int k)`:
+   - Jika `k == 0` atau `k == 1` kembalikan `k`.
+   - Kalau tidak, kembalikan `fib(k‑1) + fib(k‑2)`.
+3. **Loop untuk menampilkan** – gunakan `for (int i = 0; i < n; ++i)` dan panggil `fib(i)` di dalamnya, lalu cetak dengan spasi atau koma.
+4. **Header & main** – sertakan `#include <iostream>` dan gunakan `using namespace std;`. Di dalam `main()` lakukan input, panggil loop, dan akhiri dengan `return 0;`.
+
+**Contoh potongan kecil (bukan solusi lengkap)**:
+```cpp
+int fib(int k){
+    if (k == 0 || k == 1) return k;
+    return fib(k-1) + fib(k-2);
+}
+```
+Pertanyaan pemandu: Pada loop `for`, nilai apa yang harus kamu gunakan untuk batas atas supaya tepat menampilkan `n` angka pertama?
+
+Semoga langkah‑langkah ini membantu kamu menulis program sendiri dengan benar.
+
+Sumber: Modul 6 Praktikum tentang Rekursif tentang Deret Fibonacci dengan inputan."

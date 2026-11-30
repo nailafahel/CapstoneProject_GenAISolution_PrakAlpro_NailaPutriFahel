@@ -14,6 +14,10 @@ from streamlit.web import cli as stcli
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "src"))
 
+# Harus diisi sebelum config diimpor. Streamlit menjalankan app.py di proses yang sama dan memakai
+# modul config yang sudah dimuat di sini, sehingga RUN_LOCAL dibaca satu kali saja.
+os.environ.setdefault("ALPRO_LOKAL", "1")
+
 import config  # noqa: E402
 
 
@@ -31,7 +35,6 @@ def tulis_config_toml() -> None:
 
 if __name__ == "__main__":
     tulis_config_toml()
-    os.environ["ALPRO_LOKAL"] = "1"
     theme_args = [f"--{key}={value}" for key, value in config.THEME.items()]
     sys.argv = ["streamlit", "run", str(ROOT / "src" / "app.py"), *theme_args, *sys.argv[1:]]
     sys.exit(stcli.main())
