@@ -11,9 +11,10 @@ from pathlib import Path
 
 from streamlit.web import cli as stcli
 
-import config
-
 ROOT = Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT / "src"))
+
+import config  # noqa: E402
 
 
 def tulis_config_toml() -> None:
@@ -32,5 +33,5 @@ if __name__ == "__main__":
     tulis_config_toml()
     os.environ["ALPRO_LOKAL"] = "1"
     theme_args = [f"--{key}={value}" for key, value in config.THEME.items()]
-    sys.argv = ["streamlit", "run", str(ROOT / "app.py"), *theme_args, *sys.argv[1:]]
+    sys.argv = ["streamlit", "run", str(ROOT / "src" / "app.py"), *theme_args, *sys.argv[1:]]
     sys.exit(stcli.main())

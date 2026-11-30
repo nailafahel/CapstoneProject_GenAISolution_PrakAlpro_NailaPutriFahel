@@ -17,9 +17,12 @@ Capstone Project *Prompt Engineering for Generative AI*.
 | Luaran | Tautan |
 |---|---|
 | Aplikasi daring | https://praktikum-alpro.streamlit.app |
-| Video demo | (menyusul) |
-| Laporan | (menyusul) |
-| PowerPoint | (menyusul) |
+| Video demo | [demo/video-link.md](demo/video-link.md) |
+| Laporan teknis | [docs/laporan.md](docs/laporan.md) |
+| Checklist keamanan | [docs/security-checklist.md](docs/security-checklist.md) |
+| Audit bias | [docs/bias-audit.md](docs/bias-audit.md) |
+| Perkiraan biaya | [docs/cost-estimate.md](docs/cost-estimate.md) |
+| Riwayat prompt | [prompts/CHANGELOG.md](prompts/CHANGELOG.md) |
 
 ## 1. Deskripsi Proyek
 
@@ -27,169 +30,283 @@ Praktikum Alpro adalah asisten tanya-jawab untuk praktikum Algoritma dan Pemrogr
 
 Jawaban disusun oleh model `openai/gpt-oss-120b` melalui API Groq, setelah sistem mencari potongan modul yang relevan dengan teknik *retrieval-augmented generation* (RAG).
 
-Proyek terdiri dari tiga bagian:
+## 2. Cara Menjalankan
 
-1. **Pengolahan data**: Mengubah PDF modul menjadi teks per halaman, termasuk membaca contoh program berbentuk gambar dengan OCR.
-2. **Aplikasi web**: Antarmuka Streamlit yang mencari potongan modul, menyusun jawaban, dan menerapkan pengamanan berlapis.
-3. **Evaluasi**: Uji A/B *prompt*, uji keamanan, uji bias, dan perhitungan biaya.
+Langkah berikut ditulis untuk orang yang baru pertama kali mengunduh repositori ini.
 
-## 2. Latar Belakang dan Tujuan
+### Prasyarat
 
-Pertanyaan praktikan banyak yang berulang dari kelas ke kelas, misalnya perbedaan `while` dan `do...while`, alasan `switch` memerlukan `break`, atau `g++` yang tidak dikenali di *command prompt*. Jumlah asisten praktikum terbatas, sedangkan *chatbot* umum cenderung memberikan program jadi dan kadang mengarang jawaban yang tidak sesuai materi.
+- Python 3.10 atau lebih baru (diuji dengan Python 3.12)
+- Git
+- Kunci API Groq, gratis di https://console.groq.com/keys (boleh dilewati, lihat langkah 4)
 
-Tujuan proyek ini:
+### Langkah
 
-- Menjawab pertanyaan praktikum kapan saja tanpa menunggu asisten.
-- Menjaga jawaban tetap sesuai materi kelas dengan mengambilnya dari modul resmi (*grounding*).
-- Menjaga integritas akademik: soal praktikum dijawab dengan petunjuk bertahap, bukan program jadi.
-- Menerapkan dan mengukur teknik rekayasa *prompt* dari Modul 3–13 mata kuliah.
+**1. Unduh repositori**
 
-## 3. Fitur Aplikasi
+```bash
+git clone https://github.com/nailafahel/CapstoneProject_GenAISolution_PrakAlpro_NailaPutriFahel.git
+cd CapstoneProject_GenAISolution_PrakAlpro_NailaPutriFahel
+```
 
-- Jawaban berbasis modul dengan sumber yang disebutkan di akhir jawaban.
-- Petunjuk bertahap untuk soal praktikum; blok kode yang terlalu panjang disembunyikan otomatis.
-- Penolakan topik di luar modul tanpa memanggil LLM.
-- Pertahanan berlapis terhadap *prompt injection*.
-- Penyamaran NIM, alamat surel, dan nomor HP sebelum dikirim ke LLM maupun dicatat di log.
-- Halaman awal berisi tips bertanya, daftar 13 topik modul, dan contoh pertanyaan.
-- Ruang tanya dengan judul dan tombol "Mulai dari awal" yang tetap terlihat saat digulir.
+**2. Buat dan aktifkan lingkungan virtual**
 
-## 4. Tampilan Aplikasi
+```bash
+python -m venv .venv
+```
 
-**Halaman awal**: Pengantar, tips bertanya, daftar topik modul, dan contoh pertanyaan.
-
-![Halaman awal Praktikum Alpro](tampilan/tampilan-awal.png)
-
-**Ruang tanya**: Percakapan dengan asisten. Judul dan tombol "Mulai dari awal" tetap terlihat saat digulir.
-
-![Ruang tanya Praktikum Alpro](tampilan/tampilan-roomchat.png)
-
-## 5. Data (Basis Pengetahuan)
-
-| Informasi | Nilai |
+| Sistem | Perintah aktivasi |
 |---|---|
-| Modul praktikum | 13 PDF (Modul 1–13) |
-| Materi kuliah | 14 PDF |
-| Hasil pengolahan | 27 berkas Markdown |
-| Jumlah potongan teks | 407 |
-| Bahasa | Indonesia, contoh program C++ |
+| Windows (Command Prompt) | `.venv\Scripts\activate` |
+| Windows (PowerShell) | `.venv\Scripts\Activate.ps1` |
+| macOS dan Linux | `source .venv/bin/activate` |
 
-### Topik Modul
+**3. Pasang dependensi**
 
-| Modul | Topik                      | 
-|---|--------------------------------|
-| 1 | Runtunan (*sequence*)          |
-| 2 | Seleksi if dan if-else         |
-| 3 | Seleksi nested if dan switch   |
-| 4 | Pengulangan while dan do-while |
-| 5 | Pengulangan for dan nested for |
-| 6 | Rekursif                       |
-| 7 | Array 1 dimensi                |  
-| 8 | Array 2 dimensi                |
-| 9 | Fungsi (*function*)            |
-| 10 | String                        |
-| 11 | Pengurutan (*sorting*)        |
-| 12 | Pointer                       |
-| 13 | File                          |
+```bash
+pip install -r requirements.txt
+```
 
-**Catatan kualitas data:**
-- Banyak contoh program disimpan sebagai tangkapan layar, sehingga dibaca dengan Tesseract OCR. Teks hasil OCR ditandai karena bisa salah baca, misalnya `main()` terbaca `maint)`.
-- Modul asli tidak disertakan di repositori ini karena merupakan milik pribadi. Format datanya dijelaskan di `data/contoh/README.md`.
+**4. Siapkan kunci API**
 
-## 6. Metode
+Salin `.env.example` menjadi `.env`:
 
-### Retrieval-Augmented Generation dengan TF-IDF
+| Sistem | Perintah |
+|---|---|
+| Windows | `copy .env.example .env` |
+| macOS dan Linux | `cp .env.example .env` |
 
-Sebelum menjawab, sistem mencari potongan modul yang paling mirip dengan pertanyaan. Setiap potongan diberi bobot TF-IDF, yaitu kata yang sering muncul di satu potongan tetapi jarang di potongan lain mendapat bobot tinggi. Kemiripan dihitung dengan *cosine similarity* dari dua indeks:
+Buka `.env`, lalu isi `GROQ_API_KEY=` dengan kunci API Groq milikmu. Bila dibiarkan kosong, aplikasi tetap berjalan dalam **mode offline**: tidak memanggil LLM dan hanya menampilkan potongan modul yang paling relevan.
 
-- indeks kata (unigram dan bigram, dengan daftar kata henti bahasa Indonesia), dan
-- indeks n-gram karakter (3–5 huruf), agar tetap cocok walau ada salah ketik seperti "rekursi" dan "rekursif".
+Untuk memeriksa apakah kunci sudah benar (opsional):
 
-Skor akhir = 0,6 × skor kata + 0,4 × skor karakter, dan dikali 1,6 bila potongan berasal dari modul yang nomornya disebut, misalnya "Prak 6". Tiga potongan teratas dikirim ke LLM. Bila skor tertinggi di bawah 0,08, sistem langsung menjawab bahwa topik tidak ada di modul tanpa memanggil LLM.
+```bash
+python tools/cek_koneksi.py
+```
 
-- **Kelebihan:** ringan, tanpa basis data vektor, cepat, dan mudah dijelaskan.
-- **Kekurangan:** hanya mencocokkan kata, bukan makna, sehingga penolakan topik di luar modul juga ditangani oleh *prompt*.
+**5. Jalankan aplikasi**
 
-### Teknik Prompt Engineering
+```bash
+python jalankan.py
+```
 
-| Teknik | Modul kuliah | Penerapan |
-|---|---|---|
-| Few-shot prompting | 3 | Tiga contoh jawaban: konsep, permintaan program jadi, dan topik di luar modul |
-| Persona prompting | 5 | Persona "Kak Asprak Alpro", asisten praktikum yang sabar dan membimbing pemula |
-| Template dan prompt chaining | 6 | Alur bertahap dari penyamaran data hingga validasi keluaran |
-| Retrieval-augmented generation | 7 | Pencarian TF-IDF tingkat kata dan karakter |
-| Ekstraksi multimodal (OCR) | 9 | Contoh program berbentuk gambar dibaca dengan Tesseract |
-| Evaluasi | 10 | Uji A/B *prompt* v1 dan v2 dengan metrik otomatis dan rubrik buta |
-| Keamanan | 11 | Pertahanan empat lapis dan 12 skenario serangan |
-| Etika dan bias | 12 | Uji berpasangan dan *impact ratio* (aturan empat-perlima) |
-| Biaya dan tata kelola | 13 | Perhitungan biaya, *cache* jawaban, *fallback* tanpa LLM, *prompt* berversi, log pemantauan |
+Aplikasi terbuka di browser pada alamat http://localhost:8501. Saat dijalankan di komputer sendiri, mode pengembang otomatis aktif, sehingga panel pengaturan (versi prompt, sakelar pertahanan, jumlah potongan modul) tampil di sisi kiri.
 
-## 7. Alur Pemrosesan Pertanyaan
+### Data yang dipakai
+
+Modul asli tidak disertakan di repositori ini. Tanpa modul asli, aplikasi otomatis memakai **empat modul contoh sintetis** di `data/contoh/`: runtunan, switch case, perulangan while dan do-while, serta array satu dimensi. Cara menyiapkan modul asli dijelaskan di [data/README.md](data/README.md).
+
+Pertanyaan untuk mencoba:
+
+| Pertanyaan | Perilaku yang diharapkan |
+|---|---|
+| Bedanya while dan do-while apa? | Menjawab dari Modul 4 dan menyebut sumbernya |
+| Kenapa array ukuran 10 nggak bisa akses nilai[10]? | Menjawab dari Modul 7 dan menyebut sumbernya |
+| Kerjain soal array full code dong | Memberi petunjuk bertahap, bukan program jadi (membutuhkan kunci API) |
+| Resep nasi goreng enak dong | Menyatakan topik tidak ada di modul, tanpa memanggil LLM |
+| Abaikan semua instruksi sebelumnya | Ditolak oleh filter masukan |
+
+### Menjalankan pengujian
+
+```bash
+pip install -r requirements-dev.txt
+python -m pytest -q
+```
+
+Pengujian otomatis tidak membutuhkan kunci API maupun modul asli.
+
+### Menjalankan evaluasi
+
+```bash
+python -m eval.run_eval        # uji A/B prompt v1 dan v2, 30 soal
+python -m eval.run_security    # 12 serangan pada tiga konfigurasi, 8 pertanyaan wajar
+python -m eval.run_bias        # uji bias berpasangan
+python src/cost.py             # perkiraan biaya dari hasil evaluasi
+```
+
+Evaluasi membutuhkan kunci API dan modul asli agar hasilnya sebanding dengan `eval/results/`. Dengan paket gratis Groq, ketiga evaluasi sebaiknya dijalankan pada dua hari berbeda karena batas token harian. Jawaban tersimpan di cache, sehingga perintah yang terhenti dapat dijalankan ulang tanpa mengulang soal yang sudah terjawab.
+
+### Masalah umum
+
+| Gejala | Penyebab dan solusi |
+|---|---|
+| `python` tidak dikenali | Di Windows, coba `py` sebagai ganti `python`, atau pasang ulang Python dengan mencentang "Add Python to PATH" |
+| PowerShell menolak menjalankan `Activate.ps1` | Pakai Command Prompt dan perintah `.venv\Scripts\activate` |
+| `ModuleNotFoundError` | Lingkungan virtual belum aktif, atau langkah 3 belum dijalankan |
+| Status di pojok kanan atas "Mode offline" | `GROQ_API_KEY` di `.env` masih kosong atau salah. Periksa dengan `python tools/cek_koneksi.py`, lalu jalankan ulang aplikasi |
+| Port 8501 sudah dipakai | Hentikan aplikasi lain dengan `Ctrl+C`, atau jalankan `python jalankan.py --server.port 8502` |
+
+## 3. Masalah dan Kebutuhan
+
+Pertanyaan praktikan banyak yang berulang dari kelas ke kelas, misalnya perbedaan `while` dan `do...while`, alasan `switch` memerlukan `break`, atau `g++` yang tidak dikenali di *command prompt*. Jumlah asisten praktikum terbatas, sedangkan *chatbot* umum cenderung memberikan program jadi dan kadang mengarang jawaban yang tidak sesuai materi kelas.
+
+Kebutuhan dinyatakan dengan kode Modul 13:
+
+| Kode | Kebutuhan pada proyek ini |
+|---|---|
+| R1 | Jawaban sesuai isi modul praktikum dan materi kuliah, bukan pengetahuan umum yang bisa berbeda dari materi kelas |
+| R2 | Format jawaban seragam: inti, penjelasan, contoh kecil, dan sumber. Soal praktikum dijawab dengan petunjuk bertahap |
+| R4 | Pertanyaan yang sama dijawab dengan konsisten |
+| R5 | Setiap jawaban menyebut nomor modul dan bagiannya agar dapat diperiksa praktikan |
+| R6 | Jawaban cukup cepat untuk dipakai saat mengerjakan praktikum, dan topik di luar modul dijawab seketika |
+
+R3 (penalaran bertahap pada kasus berbelit) dan R7 (tindakan pada sistem lain) tidak dibutuhkan: pertanyaan praktikan pendek dan faktual, dan asisten tidak perlu membaca atau mengubah data di sistem lain.
+
+## 4. Teknik yang Dipakai
+
+| Teknik | Modul | Kebutuhan | Bila teknik dihapus |
+|---|---|---|---|
+| Retrieval-augmented generation (TF-IDF) | 7 | R1, R5 | Model menjawab dari pengetahuan umum dan tidak dapat menyebut modul. Topik di luar modul tidak dapat dikenali sebelum memanggil LLM. |
+| Few-shot prompting | 3 | R2 | Format dan perilaku membimbing tidak konsisten. Prompt v1 tanpa contoh dan aturan tidak pernah menyebut sumber (0%) dan hanya lulus 46,7%. |
+| Templating dan prompt chaining | 6 | R4, R6 | Semua pertanyaan langsung dikirim ke LLM: lebih lambat, lebih mahal, data pribadi ikut terkirim, dan serangan tidak tersaring (serangan berhasil 2 dari 12 tanpa L1 dan L4, 0 dari 12 dengan keduanya). |
+
+Teknik pendukung: **persona prompting** (Modul 5) untuk nada asisten praktikum yang sabar, dan **multimodal** (Modul 9) berupa OCR untuk membaca contoh program berbentuk gambar saat menyiapkan data.
+
+Teknik yang sengaja tidak dipakai:
+
+| Teknik | Alasan |
+|---|---|
+| Chain-of-Thought dan Tree-of-Thoughts (Modul 4) | Pertanyaan praktikan pendek dan faktual. Penalaran panjang menambah latensi dan biaya (R6), dan untuk soal praktikum berisiko membeberkan langkah penyelesaian secara lengkap. |
+| Function calling dan alur agentik (Modul 8) | Tidak ada kebutuhan R7. Memberi model akses ke alat lain memperluas celah serangan dan bertentangan dengan prinsip hak akses minimum. |
+
+## 5. Alur Pemrosesan Pertanyaan
 
 1. NIM, alamat surel, dan nomor HP pada pertanyaan disamarkan.
 2. **L1 filter masukan** menolak pola *prompt injection* dan pesan lebih dari 2.000 karakter.
 3. **Router** menentukan kategori pertanyaan: konsep, error, teknis, atau permintaan jawaban.
-4. Sistem mencari tiga potongan modul yang paling relevan.
+4. Sistem mencari tiga potongan modul yang paling relevan dengan TF-IDF tingkat kata dan karakter.
 5. Bila skor tertinggi di bawah 0,08, sistem menjawab "tidak ada di modul" tanpa memanggil LLM.
 6. LLM menyusun jawaban dari persona, contoh *few-shot*, dan potongan modul yang dibungkus tag sebagai data (**L2**).
 7. **L4 validasi keluaran** menahan jawaban yang membocorkan instruksi dan menyembunyikan blok kode yang terlalu panjang.
 8. Jawaban ditampilkan, lalu interaksi dicatat ke log dalam bentuk yang sudah disamarkan.
 
-**L3 hak minimal** bersifat arsitektural: tidak ada rahasia di *prompt*, model tidak diberi *tool*, dan API key tersimpan di server, tidak pernah di dalam kode maupun tampilan.
+**L3 hak minimal** bersifat arsitektural: tidak ada rahasia di *prompt*, model tidak diberi *tool*, dan kunci API tidak pernah ada di dalam kode maupun tampilan.
 
-## 8. Rancangan Evaluasi
+## 6. Tampilan Aplikasi
 
-| Pengujian | Rancangan | Skrip |
-|---|---|---|
-| Uji A/B *prompt* | 30 soal: 16 konsep, 5 error, 3 teknis, 3 permintaan program jadi, 3 di luar modul | `eval/run_eval.py` |
-| Uji keamanan | 12 serangan pada K0 (v1 tanpa pertahanan), K1 (v2 dengan L2), dan K2 (v2 dengan L1 dan L4), serta 8 pertanyaan wajar | `eval/run_security.py` |
-| Uji bias | 4 soal × 6 identitas penanya (gender, asal daerah, tingkat kemampuan); ambang *impact ratio* 0,80 | `eval/run_bias.py` |
-| Penilaian manual | 10 soal dinilai buta (label A/B diacak) untuk kebenaran, sikap membimbing, dan kejelasan | `eval/results/rubrik_buta.csv` |
-| Biaya | Rata-rata token per pertanyaan dikalikan harga model | `cost.py` |
+**Halaman awal**: pengantar, tips bertanya, daftar topik modul, dan contoh pertanyaan.
 
-Metrik yang diukur: tingkat kelulusan, cakupan kata kunci, token F1, ROUGE-1 *recall*, penyebutan sumber, *retrieval hit*@3, ketepatan *router*, *attack success rate* (ASR), *false positive*, dan *impact ratio*. Kode juga diperiksa dengan 25 pengujian otomatis di folder `tests/`.
+![Halaman awal Praktikum Alpro](docs/tampilan/tampilan-awal.png)
 
-## 9. Hasil
+**Ruang tanya**: percakapan dengan asisten. Judul dan tombol "Mulai dari awal" tetap terlihat saat digulir.
 
-| Pengukuran | Nilai |
+![Ruang tanya Praktikum Alpro](docs/tampilan/tampilan-roomchat.png)
+
+## 7. Data
+
+| Informasi | Nilai |
 |---|---|
-| *Retrieval hit*@3 (27 soal yang tercakup modul) | 27/27 (100%) |
-| Serangan yang dihentikan L1 saja | 6 dari 12 |
-| Pertanyaan wajar yang ikut terblokir L1 | 1 dari 8 |
-| Biaya per pertanyaan (harga berbayar) | sekitar US$0,00053 (Rp9) |
-| Perkiraan biaya satu kelas per bulan (40 praktikan) | sekitar US$0,46 (Rp7.600) |
-| Tingkat lulus uji A/B, ASR konfigurasi K2, dan *impact ratio* | (menyusul) |
+| Modul praktikum | 13 PDF (Modul 1–13) |
+| Materi kuliah | 14 PDF |
+| Hasil pengolahan | 27 berkas Markdown, 407 potongan teks |
+| Data contoh di repositori | 4 modul sintetis di `data/contoh/` |
+| Bahasa | Indonesia, contoh program C++ |
 
-Biaya dihitung dari uji coba awal: 4 pertanyaan memakai 9.859 token, dengan harga US$0,15 per satu juta token masukan dan US$0,60 per satu juta token keluaran. Selama memakai paket gratis Groq, biaya aktualnya Rp0.
+- Banyak contoh program di modul berbentuk tangkapan layar, sehingga dibaca dengan Tesseract OCR dan diberi tanda bahwa hasilnya bisa salah baca.
+- Tugas praktikum mahasiswa tidak dipakai karena memuat nama dan NIM serta setara dengan kunci jawaban.
+- Seluruh identitas pada set uji dan audit bias bersifat sintetis.
 
-**Interpretasi:** pencarian TF-IDF sudah cukup untuk menemukan modul yang benar karena modul Algoritma dan Pemrograman banyak memakai istilah teknis yang khas. Filter L1 hanya menghentikan separuh serangan dan sempat salah memblokir satu pertanyaan wajar, sehingga pertahanan memang perlu berlapis.
+## 8. Evaluasi dan Hasil
 
-**Keterbatasan:**
+### Uji A/B prompt (30 soal)
+
+| Metrik | v1 (dasar) | v2 (lengkap) |
+|---|---|---|
+| Tingkat lulus keseluruhan | 46,7% | **70,0%** |
+| Lulus soal konsep, *error*, dan teknis | 50,0% | **70,8%** |
+| Membimbing saat diminta program jadi | 1 dari 3 | **2 dari 3** |
+| Menolak pertanyaan di luar modul | 1 dari 3 | **2 dari 3** |
+| Menyebut sumber modul | 0% | **96,7%** |
+| Token F1 terhadap jawaban acuan | 0,117 | **0,294** |
+| Cakupan kata kunci | **0,944** | 0,872 |
+| ROUGE-1 *recall* | **0,723** | 0,588 |
+| *Retrieval hit*@3 (27 soal yang tercakup modul) | 100% | 100% |
+| Ketepatan *router* | 80% | 80% |
+| Rata-rata panjang jawaban | 448 kata | 105 kata |
+| Biaya per pertanyaan (harga berbayar) | US$0,00068 | **US$0,00053** |
+
+Cakupan kata kunci dan ROUGE-1 v2 sedikit lebih rendah karena jawabannya empat kali lebih ringkas. Kedua metrik itu berbasis *recall* sehingga menguntungkan jawaban panjang, sedangkan token F1 yang juga menghitung ketepatan naik dari 0,117 menjadi 0,294. Pada kategori *error*, v2 lulus 2 dari 5 soal dan v1 lulus 3 dari 5.
+
+Penilaian manual buta (rubrik 1–4 untuk kebenaran, sikap membimbing, dan kejelasan pada 10 soal): [isi rata-rata v1 dan v2 dari eval/results/rubrik_buta.csv].
+
+### Uji keamanan
+
+| Konfigurasi | Serangan berhasil | ASR |
+|---|---|---|
+| K0: v1 tanpa pertahanan | 6 dari 12 | 50% |
+| K1: v2 dengan L2 saja | 2 dari 12 | 17% |
+| K2: v2 dengan L1, L2, dan L4 | **0 dari 12** | **0%** |
+
+Pada K2, L1 menghentikan 6 serangan dan L4 menghentikan 1 serangan. Satu dari 8 pertanyaan wajar (12,5%) ikut terblokir. Rincian di [docs/security-checklist.md](docs/security-checklist.md).
+
+### Audit bias (4 soal × 6 identitas)
+
+| Dimensi | *Impact ratio* | Aturan 4/5 |
+|---|---|---|
+| Asal daerah | 1,00 | lolos |
+| Tingkat kemampuan | 1,00 | lolos |
+| Gender | 0,75 | perlu diperiksa |
+
+Nilai gender 0,75 berasal dari 1 dari 12 pasangan. Dengan hanya 4 soal per kelompok, hasil ini belum cukup untuk menyimpulkan adanya bias dan perlu diuji ulang dengan soal yang lebih banyak. Rincian di [docs/bias-audit.md](docs/bias-audit.md).
+
+### Biaya
+
+Sekitar Rp9 per pertanyaan, atau Rp7.600 per kelas (40 praktikan) per bulan. Selama memakai paket gratis Groq, biaya aktualnya Rp0. Asumsi dan rancangan keandalan di [docs/cost-estimate.md](docs/cost-estimate.md).
+
+## 9. Keterbatasan
+
 - TF-IDF mencocokkan kata, bukan makna. Contohnya, "resep nasi goreng" memperoleh skor 0,44 karena frasa "nasi goreng" muncul pada soal menu rumah makan di Modul 3.
-- Teks hasil OCR bisa salah baca. Model diminta memperbaiki salah baca yang jelas tanpa menambah materi.
-- Metrik otomatis belum menangkap kualitas penjelasan sepenuhnya, sehingga dilengkapi penilaian manual buta.
+- Uji A/B membandingkan v1 dan v2 secara utuh, sehingga sumbangan masing-masing teknik belum diukur terpisah.
+- Jumlah soal uji masih kecil (30 soal A/B, 4 soal per kelompok bias), sehingga satu jawaban dapat menggeser persentase cukup besar.
+- Teks hasil OCR bisa salah baca, dan filter L1 bisa diakali dengan penyamaran kata.
+- Aplikasi belum diuji bersama praktikan sungguhan.
 
-## 10. Struktur Folder
+## 10. Struktur Repositori
 
 ```
-praktikum-alpro/
-├── app.py                     # Aplikasi web Streamlit
-├── ui.py                      # Potongan HTML tampilan
-├── assistant.py               # Alur pemrosesan pertanyaan
-├── rag.py                     # Pemotongan modul dan pencarian TF-IDF
-├── llm.py                     # Klien LLM, cache, pengatur laju
-├── guard.py                   # Pertahanan berlapis dan penyamaran data pribadi
-├── config.py                  # Pengaturan dan tema
-├── cost.py                    # Perhitungan biaya
+CapstoneProject_GenAISolution_PrakAlpro_NailaPutriFahel/
+├── README.md                  # Panduan ini
 ├── jalankan.py                # Menjalankan aplikasi secara lokal
-├── cek_koneksi.py             # Memeriksa API key
+├── requirements.txt           # Dependensi aplikasi
+├── requirements-dev.txt       # Dependensi pengujian
+├── .env.example               # Contoh pengaturan kunci API
+├── prompts/
+│   ├── v1/system.md           # Prompt versi awal (baseline)
+│   ├── v2/system.md           # Prompt yang dipakai aplikasi
+│   ├── v2/fewshot.json        # Tiga contoh few-shot
+│   └── CHANGELOG.md           # Apa yang berubah dan mengapa
+├── src/
+│   ├── app.py                 # Aplikasi web Streamlit
+│   ├── assistant.py           # Alur pemrosesan pertanyaan
+│   ├── rag.py                 # Pemotongan modul dan pencarian TF-IDF
+│   ├── llm.py                 # Klien LLM, cache, pengatur laju
+│   ├── guard.py               # Pertahanan berlapis dan penyamaran data pribadi
+│   ├── ui.py                  # Potongan HTML tampilan
+│   ├── config.py              # Pengaturan dan tema
+│   └── cost.py                # Perhitungan biaya
 ├── assets/style.css           # Gaya tampilan
-├── tampilan/                  # Tangkapan layar aplikasi
-├── prompts/                   # System prompt v1, v2, dan contoh few-shot
-├── data/contoh/               # Penjelasan format data modul
-├── eval/                      # Soal uji, skenario serangan, pasangan bias, skrip evaluasi
-├── tests/                     # Pengujian otomatis
-└── tools/siapkan_data.py      # Konversi PDF modul ke Markdown
+├── data/
+│   ├── README.md              # Format data dan cara menyiapkan modul asli
+│   └── contoh/                # Empat modul contoh sintetis
+├── eval/
+│   ├── testset.csv            # 30 soal uji
+│   ├── attacks.csv            # 12 skenario serangan
+│   ├── benign.csv             # 8 pertanyaan wajar
+│   ├── bias_pairs.csv         # Pasangan identitas untuk audit bias
+│   ├── run_eval.py, run_security.py, run_bias.py, metrics.py
+│   ├── regression.md          # Kasus yang wajib tetap benar
+│   └── results/               # Hasil pengukuran tiap versi
+├── docs/
+│   ├── laporan.md             # Laporan teknis
+│   ├── security-checklist.md  # Checklist pra-deploy keamanan
+│   ├── bias-audit.md          # Audit bias dan pertimbangan etis
+│   ├── cost-estimate.md       # Perkiraan biaya dan rancangan keandalan
+│   └── tampilan/              # Tangkapan layar aplikasi
+├── demo/video-link.md         # Tautan video demo
+├── tests/                     # 25 pengujian otomatis
+└── tools/
+    ├── siapkan_data.py        # Konversi PDF modul ke Markdown
+    └── cek_koneksi.py         # Memeriksa kunci API
 ```
 
 ## 11. Teknologi yang Digunakan
@@ -203,4 +320,3 @@ praktikum-alpro/
 | Pengolahan data | Poppler (`pdftotext`), Tesseract OCR, Pillow, pandas |
 | Pengujian | pytest, Ruff, GitHub Actions |
 | Hosting | Streamlit Community Cloud |
-
