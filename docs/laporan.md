@@ -2,7 +2,7 @@
 
 **Praktikum Alpro: Asisten Tanya-Jawab Algoritma dan Pemrograman Berbasis *Large Language Model* dengan Teknik *Retrieval-Augmented Generation***
 
-Naila Putri Fahel (4524210053) · Program Studi Informatika, Universitas Pancasila · *Prompt Engineering for Generative AI* (MTI-EL-2607) · 2026
+Naila Putri Fahel (4524210053) · Program Studi Informatika, Universitas Pancasila · *Prompt Engineering for Generative AI* · 2026
 
 Versi Word dan PDF laporan ini dikumpulkan melalui LMS SPADA. Berkas ini adalah salinan isinya agar dapat dibaca langsung di repositori.
 

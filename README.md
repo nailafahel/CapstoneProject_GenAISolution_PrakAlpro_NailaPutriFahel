@@ -3,7 +3,6 @@
 ## Praktikum Alpro: Asisten Tanya-Jawab Algoritma dan Pemrograman Berbasis *Large Language Model* dengan Teknik *Retrieval-Augmented Generation*
 
 [![Buka di Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://praktikum-alpro.streamlit.app)
-[![tests](https://github.com/nailafahel/CapstoneProject_GenAISolution_PrakAlpro_NailaPutriFahel/actions/workflows/tests.yml/badge.svg)](https://github.com/nailafahel/CapstoneProject_GenAISolution_PrakAlpro_NailaPutriFahel/actions/workflows/tests.yml)
 
 Praktikum Alpro adalah aplikasi web tanya-jawab untuk praktikan Algoritma dan Pemrograman semester pertama (bahasa C++ dengan MinGW). Aplikasi ini **menjawab hanya dari modul praktikum dan materi kuliah**, **selalu menyebutkan sumber modulnya**, dan **membimbing tanpa memberikan program jadi** untuk soal praktikum. Jawaban disusun oleh model `openai/gpt-oss-120b` melalui API Groq, setelah sistem mencari potongan modul yang relevan dengan teknik *retrieval-augmented generation* (RAG).
 
@@ -18,7 +17,7 @@ Praktikum Alpro adalah aplikasi web tanya-jawab untuk praktikan Algoritma dan Pe
 | --------------------------------------- | ------------------------------------------------------------------------------------- |
 | Aplikasi daring                         | https://praktikum-alpro.streamlit.app                                                 |
 | Repositori                              | https://github.com/nailafahel/CapstoneProject_GenAISolution_PrakAlpro_NailaPutriFahel |
-| Video demo (5 sampai 8 menit)           | [demo/video-link.md](demo/video-link.md)                                               |
+| Video demo                              | [demo/video-link.md](demo/video-link.md)                                               |
 | Laporan teknis                          | [docs/laporan.md](docs/laporan.md)                                                     |
 | Checklist pra-deploy keamanan           | [docs/security-checklist.md](docs/security-checklist.md)                               |
 | Audit bias dan pertimbangan etis        | [docs/bias-audit.md](docs/bias-audit.md)                                               |
