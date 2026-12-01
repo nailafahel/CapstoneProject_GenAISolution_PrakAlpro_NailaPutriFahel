@@ -1040,8 +1040,6 @@ CapstoneProject_GenAISolution_PrakAlpro_NailaPutriFahel/
 ├── requirements.txt             # Dependensi aplikasi
 ├── requirements-dev.txt         # Dependensi pengujian dan penyiapan data
 ├── pyproject.toml               # Pengaturan Ruff dan pytest
-├── .env.example                 # Contoh pengaturan kunci API (salin menjadi .env)
-├── .gitignore                   # Mengecualikan .env, modul asli, cache, dan log
 ├── .github/workflows/tests.yml  # GitHub Actions: Ruff dan pytest setiap push
 ├── .streamlit/config.toml       # Tema tampilan (dibuat ulang oleh jalankan.py)
 ├── assets/style.css             # Gaya tampilan

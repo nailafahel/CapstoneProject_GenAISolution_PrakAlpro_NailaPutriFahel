@@ -1,0 +1,19 @@
+# Rahasia
+.env
+.streamlit/secrets.toml
+
+# Modul asli milik pribadi, tidak dipublikasikan
+data/modul/
+data/sumber_pdf/
+
+# Cache, log, dan berkas sementara
+.cache/
+logs/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+.vscode/
+.idea/
